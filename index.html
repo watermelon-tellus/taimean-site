@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TaiMean 官網商城</title>
+<meta name="description" content="TaiMean：穿到不要，帶回來。課堂展示用的搞笑品牌官網。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE  a classroom joke brand that is serious about recycling and not serious about anything else
+   IDEA   the clothesline: garments hang on hangers, and 鵲時 CheckTime keeps eyeing those hangers
+   PICTURE hero = forest-green field, a rope with the real shirts swinging on wire hangers, the bird at the end
+   COLOUR logo forest green leads, white ground, 藍鵲 blue support, beak red as the one sharp accent
+   TYPE   Noto Serif TC 900 (echoes the serif logo) + Noto Sans TC
+   LAYOUT hero: title + CTA left, clothesline right; phone: title, line, buttons */
+:root{color-scheme:light;--bg:#fbfaf6;--ink:#14231c;--soft:#f1f4ef;--line:#d8dfd9;--g:#2c5443;--g2:#2c5443;--g3:#1f3d30;--blue:#1b23a6;--red:#d8322a;--mut:#4f6159;--rope:#e9dcc0}
+html{scrollbar-color:var(--g) var(--soft);accent-color:var(--g)}
+::selection{background:var(--g);color:#fff}
+html:lang(en) .zh{display:none}
+html:not(:lang(en)) .en{display:none}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
+h1,h2,h3{font-family:"Noto Serif TC",serif;font-weight:900;line-height:1.15;letter-spacing:-.01em;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(34px,5vw,54px)}h2{font-size:clamp(28px,3.4vw,40px)}h3{font-size:20px}
+p{margin:0 0 1em;max-width:68ch}
+.band{padding-block:clamp(32px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.note{font-size:14px;color:var(--mut)}
+.joke{display:inline-block;font-size:14px;color:#b8261f;font-weight:500}
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap;max-width:1240px;margin:0 auto;padding:8px max(5vw,16px)}
+.nav{min-height:68px}
+.nav .logo{margin-right:12px}.nav .logo img{height:36px;width:auto}
+.links{display:flex;gap:4px 16px;flex-wrap:wrap;flex:1}
+.links a{text-decoration:none;padding:10px 2px;font-weight:500;border-bottom:2px solid transparent;transition:border-color .2s}
+.links a:hover{border-color:var(--line)}
+.links a.on{border-color:var(--red)}
+.tools{display:flex;gap:8px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;border:2px solid var(--g2);background:var(--g2);color:var(--bg);font:inherit;font-weight:700;cursor:pointer;text-decoration:none}
+.btn{transition:background-color .2s,color .2s,transform .2s cubic-bezier(.2,.8,.2,1)}
+.btn:hover{background:var(--g3);border-color:var(--g3)}.btn:active{transform:translateY(1px)}
+.btn.ghost{background:transparent;color:var(--g2)}
+.btn.ghost:hover{background:var(--g2);color:#fff}
+.lang{min-width:64px;padding:0 14px}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.cartbtn{position:relative}
+.cartbtn b{position:absolute;top:-6px;right:-6px;background:var(--red);color:#fff;border-radius:999px;font-size:13px;min-width:22px;height:22px;display:grid;place-items:center;padding:0 6px}
+.cartbtn b[hidden]{display:none}
+.view{display:none}.view.on{display:block}
+/* hero clothesline */
+.hero{background:var(--g);color:#f3f8f4;overflow:hidden;padding-bottom:0;padding-top:clamp(40px,6vw,88px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px)}
+.hero .wrap>div:first-child{align-self:center;padding-bottom:clamp(40px,6vw,88px)}
+.hero h1{color:#fff;font-size:clamp(38px,6vw,68px)}
+.hero p{font-size:18px;color:#dbe8df}
+.hero .btn{background:#fff;border-color:#fff;color:var(--g)}
+.hero .btn:hover{background:var(--rope);border-color:var(--rope)}
+.hero .btn.ghost{background:transparent;color:#fff}
+.hero .btn.ghost:hover{background:#fff;color:var(--g)}
+.cl{position:relative;padding-top:28px;padding-bottom:clamp(64px,7vw,104px)}
+.rope{position:absolute;left:-6%;right:-6%;top:22px;height:40px;width:112%}
+.hangs{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,.8fr);gap:14px;align-items:start}
+.hang{margin:0;transform-origin:50% 0;animation:sway 3.6s ease-in-out infinite alternate;animation-delay:var(--d)}
+.hang svg{display:block;width:70%;height:auto;margin:0 auto -6px}
+.hang img{border-radius:6px;aspect-ratio:3/4;object-fit:cover;width:100%;box-shadow:0 14px 24px -10px rgba(5,20,12,.55)}
+.hang figcaption{font-size:14px;text-align:center;color:#dbe8df;margin-top:12px}
+.hang.empty svg{opacity:.35}
+.bird{position:absolute;right:clamp(-96px,-6vw,-16px);bottom:0;width:clamp(120px,15vw,216px);pointer-events:none}
+.bird img{width:100%}
+.bubble{position:absolute;right:18%;bottom:96%;width:max-content;background:#fff;color:#14231c;border-radius:16px;padding:8px 14px;font-weight:700;font-size:15px;line-height:1.35;text-align:center;box-shadow:0 8px 18px -8px rgba(5,20,12,.5)}
+.bubble::after{content:"";position:absolute;left:50%;bottom:-9px;border:10px solid transparent;border-top-color:#fff;border-bottom:0;transform:translateX(-50%)}
+@keyframes sway{from{transform:rotate(-2.5deg)}to{transform:rotate(2.5deg)}}
+.pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.pill{border-top:2px solid var(--ink);padding-top:18px}
+.pill .k{font-family:"Noto Serif TC",serif;font-size:clamp(28px,3vw,38px);font-weight:900;color:var(--blue);line-height:1.1;margin-bottom:10px}
+.pill p{color:var(--mut)}
+/* ad carousel */
+.ads{position:relative}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;scrollbar-width:none;border-radius:16px}
+.track::-webkit-scrollbar{display:none}
+.ad{flex:0 0 100%;scroll-snap-align:start;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--soft);border-radius:16px;overflow:hidden;min-height:360px}
+.ad img{width:100%;height:100%;object-fit:cover;object-position:50% 0;max-height:520px}
+.ad .tx{padding:clamp(20px,4vw,48px);display:flex;flex-direction:column;justify-content:center;gap:6px}
+.ad .tag2{align-self:flex-start;background:var(--red);color:#fff;border-radius:999px;padding:4px 12px;font-size:14px;font-weight:700;margin-bottom:6px}
+.adnav{display:flex;gap:10px;align-items:center;justify-content:flex-end;margin-top:12px}
+.adnav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;display:grid;place-items:center;transition:background-color .2s,color .2s}
+.adnav button:hover{background:var(--ink);color:var(--bg)}
+.adnav svg{width:18px;height:18px}
+.pips{display:flex;gap:6px;margin-right:auto}
+.pips i{width:10px;height:10px;border-radius:999px;background:var(--line);transition:width .3s,background-color .3s}
+.pips i.on{background:var(--red);width:28px}
+/* products */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:32px 24px}
+.sechead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:24px}.sechead h2{margin:0}
+.card{text-decoration:none;display:block}
+.card .ph{background:var(--soft);border-radius:8px;overflow:hidden;aspect-ratio:3/4}
+.card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.card:hover .ph img{transform:scale(1.04)}
+.card:hover h3{text-decoration:underline;text-decoration-color:var(--red)}
+.card h3{margin:12px 0 2px;font-size:18px}
+.price{font-weight:700;white-space:nowrap}
+.dots{display:flex;gap:6px;margin-top:6px}
+.dot{width:16px;height:16px;border-radius:50%;border:1px solid var(--line);display:inline-block;vertical-align:middle}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.chip{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;cursor:pointer}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+/* product page */
+.pd{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:40px;align-items:start}
+.gal img{border-radius:12px;background:var(--soft);aspect-ratio:3/4;object-fit:cover;width:100%}
+.opt{margin:18px 0}
+.lbl{display:block;font-weight:700;margin-bottom:6px}
+.sw{display:flex;gap:8px;flex-wrap:wrap}
+.sw button{min-width:52px;min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;cursor:pointer;padding:0 12px}
+.sw button.on{border:2px solid var(--blue);font-weight:700}
+.tag{border:1px dashed var(--g2);border-radius:10px;padding:14px 16px;margin:18px 0;background:var(--soft)}
+.tag b{color:var(--g2)}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}
+td.n,th.n{text-align:right}
+tr.hl td{background:color-mix(in srgb,var(--blue) 10%,transparent);font-weight:700}
+.scroll{overflow-x:auto}
+/* recycle */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.step{background:var(--soft);border-radius:12px;padding:18px}
+.step .no{font-family:"Noto Serif TC",serif;font-weight:900;font-size:32px;color:var(--red)}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center;background:var(--g);color:#eef5f0;border-radius:16px;padding:clamp(20px,3vw,36px)}
+.calc h2{color:#fff}
+.calc input[type=range]{width:100%;accent-color:#fff;height:44px}
+.big{font-family:"Noto Serif TC",serif;font-weight:900;font-size:clamp(44px,7vw,80px);line-height:1;color:#fff;white-space:nowrap}
+.trk{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--mut);border-radius:8px;min-height:44px;padding:8px 12px}
+.tl{list-style:none;padding:0;margin:16px 0;border-left:3px solid var(--g2)}
+.tl li{position:relative;padding:4px 0 14px 20px}
+.tl li::before{content:"";position:absolute;left:-9px;top:10px;width:15px;height:15px;border-radius:50%;background:var(--bg);border:3px solid var(--g2)}
+.tl li.now::before{background:var(--red);border-color:var(--red)}
+.tl small{display:block;color:var(--mut)}
+details{border-bottom:1px solid var(--line);padding:12px 0}
+summary{cursor:pointer;font-weight:700;min-height:28px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.form{display:grid;gap:14px;max-width:560px}
+.form input,.form select,.form textarea{width:100%}
+.ok{background:var(--soft);border-left:4px solid var(--g2);padding:12px 16px;border-radius:6px}
+.handle{font-weight:700;color:var(--blue);overflow-wrap:anywhere}
+/* cart */
+.drawer{position:fixed;inset:0 0 0 auto;width:min(420px,100%);background:var(--bg);border-left:1px solid var(--line);z-index:40;transform:translateX(100%);transition:transform .25s;display:flex;flex-direction:column}
+.drawer.on{transform:none}
+.shade{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:30;display:none}.shade.on{display:block}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line)}
+.items{flex:1;overflow:auto;padding:8px 18px}
+.it{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);align-items:center}
+.it img{width:64px;height:80px;object-fit:cover;border-radius:6px}
+.qty{display:flex;align-items:center;gap:4px}
+.qty button{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font-size:18px}
+.df{padding:16px 18px;border-top:1px solid var(--line)}
+.row{display:flex;justify-content:space-between;gap:12px;margin:4px 0}
+.chk{display:flex;gap:10px;align-items:center;min-height:44px}
+.chk input{width:22px;height:22px;min-height:0}
+.x{background:none;border:0;color:var(--ink);font-size:28px;width:44px;height:44px;cursor:pointer}
+.egg{padding:24px 0;text-align:center}
+.egg h3{font-size:26px;color:var(--red)}
+footer{background:var(--g);color:#dbe8df}
+footer .wrap{display:grid;grid-template-columns:2fr 1fr 1fr;gap:24px}
+footer a{display:block;padding:4px 0;color:#fff;text-decoration:none}
+footer a:hover{text-decoration:underline}
+footer b{display:block;margin-bottom:6px;color:var(--rope)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:999px;z-index:50;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw;text-align:center}
+.toast.on{opacity:1}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media(max-width:860px){.hero .wrap,.pd,.two,.calc,.ad{grid-template-columns:minmax(0,1fr)}.ad img{max-height:380px}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}footer .wrap{grid-template-columns:1fr 1fr}}
+@media(max-width:860px){.hero .wrap>div:first-child{padding-bottom:0}.cl{padding-bottom:112px}.bird{right:-8px;width:120px}.bubble{font-size:13px;right:8%;bottom:94%}}
+@media(max-width:600px){.pillars,.steps{grid-template-columns:minmax(0,1fr)}.pillars{gap:28px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 14px}.card h3{font-size:16px}.links{order:3;flex-basis:100%;overflow-x:auto;flex-wrap:nowrap}.links a{flex:none}.nav .logo img{height:28px}.nav{min-height:0}.nav .tools{margin-left:auto}footer .wrap{grid-template-columns:1fr}.hangs{gap:8px}.hang figcaption{font-size:13px}.bubble{padding:6px 10px}table{font-size:14px}}
+</style>
+</head>
+<body>
+<header><nav class="nav">
+<a class="logo" href="#home" aria-label="TaiMean"><img src="img/logo-c.png" alt="TaiMean"></a>
+<div class="links" id="links">
+<a href="#shop"><span class="zh">商品</span><span class="en">Shop</span></a>
+<a href="#recycle"><span class="zh">舊衣回收點數</span><span class="en">Take-back points</span></a>
+<a href="#story"><span class="zh">品牌故事</span><span class="en">Our story</span></a>
+<a href="#returns"><span class="zh">退換貨</span><span class="en">Returns</span></a>
+<a href="#contact"><span class="zh">聯絡我們</span><span class="en">Contact</span></a>
+</div>
+<div class="tools">
+<button class="btn ghost lang" id="lang" aria-label="切換語言 Switch language"><span class="zh">EN</span><span class="en">中文</span></button>
+<button class="btn ghost cartbtn" id="openCart"><span class="zh">購物車</span><span class="en">Cart</span> <b id="cnt">0</b></button>
+</div>
+</nav></header>
+
+<main>
+<!-- HOME -->
+<section class="view" id="v-home">
+<div class="band hero"><div class="wrap">
+<div>
+<h1><span class="zh">穿到不要，<br>帶回來。</span><span class="en">Done wearing it?<br>Bring it back.</span></h1>
+<p><span class="zh">TaiMean 是台灣的平價基本款。衣服穿膩了，帶回來掃碼換點數，折抵下一件新衣，還查得到它去了哪裡。衣架請自己留著，不然會被鵲時叼走。</span><span class="en">TaiMean makes affordable basics in Taiwan. Bring old pieces back, scan, earn points, and see where they went next. Keep your hangers close: CheckTime the magpie will steal them.</span></p>
+<div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="#shop"><span class="zh">逛商品</span><span class="en">Shop now</span></a><a class="btn ghost" href="#recycle"><span class="zh">點數怎麼算</span><span class="en">How points work</span></a></div>
+</div>
+<div class="cl">
+<svg class="rope" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0,1 Q50,9 100,1" fill="none" stroke="var(--rope)" stroke-width=".6" vector-effect="non-scaling-stroke" style="stroke-width:3px"/></svg>
+<div class="hangs" id="hangs"></div>
+</div>
+</div></div>
+
+<div class="band"><div class="wrap">
+<h2><span class="zh">三件事一起做，缺一不可</span><span class="en">Three things, all at once</span></h2>
+<div class="pillars">
+<div class="pill"><div class="k"><span class="zh">單一材質</span><span class="en">One fibre</span></div><p><span class="zh">每件只用一種纖維，回收廠不用拆混紡，也不用猜。</span><span class="en">Each piece uses a single fibre, so recyclers don't have to untangle blends or guess.</span></p></div>
+<div class="pill"><div class="k"><span class="zh">回收點數</span><span class="en">Take-back points</span></div><p><span class="zh">穿不下、不想穿，帶回據點，店員掃碼，點數馬上入帳。</span><span class="en">Outgrown it or over it? Bring it back, we scan it, points land instantly.</span></p></div>
+<div class="pill"><div class="k"><span class="zh">去向可查</span><span class="en">Traceable</span></div><p><span class="zh">下擺內側的碼記錄這件衣服的下一站。比你前任的去向還好查。</span><span class="en">The code inside the hem records where it went next. Easier to track than your ex.</span></p></div>
+</div>
+</div></div>
+
+<div class="band" style="padding-top:0"><div class="wrap ads">
+<div class="track" id="track" tabindex="0" aria-label="廣告輪播 Ads">
+<div class="ad"><img src="img/jacket2.jpg" alt="TaiMean 機能外套展示圖"><div class="tx"><span class="tag2"><span class="zh">本週主打</span><span class="en">This week</span></span><h2><span class="zh">TaiMean 機能外套</span><span class="en">TaiMean Utility Jacket</span></h2><p><span class="zh">防潑水、好收納，下雨天的好朋友。颱風天請待在家，外套沒有那麼神。</span><span class="en">Water-repellent and packable. Great in the rain. In a typhoon, please just stay home.</span></p><p class="joke"><span class="zh">＊圓章上寫成 TAINAN MEANING，台南朋友請不要告我們。</span><span class="en">*The badge says TAINAN MEANING. Dear Tainan, please don't sue.</span></p><a class="btn" href="#p-jacket" style="align-self:flex-start">NT$1,290</a></div></div>
+<div class="ad"><img src="img/polo2.jpg" alt="鵲時 Polo 衫展示圖"><div class="tx"><span class="tag2"><span class="zh">上班必備</span><span class="en">Office mode</span></span><h2><span class="zh">鵲時 Polo 衫</span><span class="en">CheckTime Polo</span></h2><p><span class="zh">胸前繡上鵲時。穿去上班，老闆會以為你很準時，畢竟牠叫「鵲時」。</span><span class="en">Embroidered CheckTime on the chest. Your boss will assume you're always on time.</span></p><a class="btn" href="#p-polo" style="align-self:flex-start">NT$690</a></div></div>
+</div>
+<div class="adnav"><div class="pips" id="pips"><i class="on"></i><i></i></div><button id="prev" aria-label="上一則 Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><button id="next" aria-label="下一則 Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div>
+</div></div>
+
+<div class="band" style="background:var(--soft)"><div class="wrap">
+<div class="sechead"><h2><span class="zh">第一批基本款</span><span class="en">The first drop</span></h2><a class="btn ghost" href="#shop"><span class="zh">看全部商品</span><span class="en">See all</span></a></div>
+<div class="grid" id="feat"></div>
+</div></div>
+</section>
+
+<!-- SHOP -->
+<section class="view" id="v-shop"><div class="band"><div class="wrap">
+<h1><span class="zh">商品</span><span class="en">Shop</span></h1>
+<p class="note"><span class="zh">全館 S 到鵲時 size（3XL）都有。滿 NT$1,000 免運。</span><span class="en">Every style in S to CheckTime size (3XL). Free shipping over NT$1,000.</span></p>
+<div class="filters" id="filters"></div>
+<div class="grid" id="list"></div>
+</div></div></section>
+
+<!-- PRODUCT -->
+<section class="view" id="v-product"><div class="band"><div class="wrap" id="pd"></div></div></section>
+
+<!-- RECYCLE -->
+<section class="view" id="v-recycle">
+<div class="band"><div class="wrap two">
+<div><h1><span class="zh">舊衣帶回來，換下一件的折抵</span><span class="en">Bring old clothes back, get money off the next</span></h1><p><span class="zh">每件 TaiMean 的下擺內側都縫有二維碼織標與短序號。穿到不要時帶回據點，我們掃碼、拆標，再交給回收廠處理。</span><span class="en">Every TaiMean piece has a QR label and short serial sewn inside the hem. Bring it back, we scan it, remove the label and pass it to a recycler.</span></p></div>
+<img src="img/m3.png" alt="鵲時 CheckTime 鑽進 TaiMean 回收箱" style="max-width:min(340px,70%);margin-inline:auto">
+</div></div>
+<div class="band" style="padding-top:0"><div class="wrap">
+<div class="steps">
+<div class="step"><div class="no">1</div><h3><span class="zh">找到織標</span><span class="en">Find the label</span></h3><p><span class="zh">下擺內側的二維碼，旁邊有短序號，掃不到也能手動輸入。</span><span class="en">Inside the hem. Can't scan it? Type the serial.</span></p></div>
+<div class="step"><div class="no">2</div><h3><span class="zh">帶回據點</span><span class="en">Bring it in</span></h3><p><span class="zh">門市、快閃、市集攤位都收。只收 TaiMean 自家商品，前任送的不收。</span><span class="en">Stores, pop-ups and markets. TaiMean pieces only. Gifts from your ex: no.</span></p></div>
+<div class="step"><div class="no">3</div><h3><span class="zh">店員掃碼</span><span class="en">We scan it</span></h3><p><span class="zh">確認款式後，點數存進你的會員帳號。</span><span class="en">Points go straight into your member account.</span></p></div>
+<div class="step"><div class="no">4</div><h3><span class="zh">折抵新衣</span><span class="en">Spend it</span></h3><p><span class="zh">下次購物直接折抵，線上與門市都能用。</span><span class="en">Use them on your next order, online or in store.</span></p></div>
+</div>
+</div></div>
+<div class="band" style="padding-top:0"><div class="wrap calc">
+<div>
+<h2><span class="zh">你衣櫃裡的 TaiMean 值多少點？</span><span class="en">What is your wardrobe worth?</span></h2>
+<label for="n" style="font-weight:700"><span class="zh">準備帶回 </span><span class="en">Bringing back </span><span id="nv">3</span><span class="zh"> 件</span><span class="en"> pieces</span></label>
+<input id="n" type="range" min="1" max="20" value="3">
+<p style="margin-top:10px"><span class="zh">每件 50 點，1 點折抵 NT$1。單筆最多折抵訂單金額 30%，點數入帳後 12 個月有效。</span><span class="en">50 points a piece, 1 point = NT$1. Up to 30% off an order. Points last 12 months.</span></p>
+</div>
+<div><div class="big">NT$<span id="pv">150</span></div><p id="pe" style="margin-top:10px"></p></div>
+</div></div>
+<div class="band" style="padding-top:0"><div class="wrap two" style="align-items:start">
+<div>
+<h2><span class="zh">查一件衣服的去向</span><span class="en">Track a garment</span></h2>
+<p><span class="zh">輸入織標上的序號。示範序號：</span><span class="en">Enter the serial on the label. Try: </span><b>TM-A01-0017</b>、<b>TM-B02-0233</b>、<b>TM-CHECKTIME</b></p>
+<form class="trk" id="trk"><label for="sn" class="lbl" style="flex-basis:100%;margin:0"><span class="zh">序號</span><span class="en">Serial</span></label><input id="sn" placeholder="TM-A01-0017" style="flex:1;min-width:180px"><button class="btn"><span class="zh">查詢</span><span class="en">Track</span></button></form>
+<div id="tr"></div>
+</div>
+<div>
+<h2><span class="zh">常見問題</span><span class="en">FAQ</span></h2>
+<details><summary><span class="zh">其他品牌的衣服可以帶回嗎？</span><span class="en">Can I bring other brands?</span></summary><p><span class="zh">目前只收 TaiMean，因為只有成分已知的單一材質衣服，回收廠才能直接處理。</span><span class="en">Not yet. Only single-fibre pieces with a known makeup can go straight to the recycler.</span></p></details>
+<details><summary><span class="zh">標籤壞了、掃不到怎麼辦？</span><span class="en">The label is wrecked. Now what?</span></summary><p><span class="zh">織標旁有短序號可以手動輸入；購買紀錄也綁在會員帳號，報手機號碼就查得到。</span><span class="en">Type the serial, or give us your phone number: purchases are tied to your account.</span></p></details>
+<details><summary><span class="zh">帶回的衣服都會變成新衣嗎？</span><span class="en">Does everything become new clothes?</span></summary><p><span class="zh">不一定。狀況好的先找人再穿，其餘交給回收廠。沒有資料的地方我們會老實寫「待查」，不亂編。</span><span class="en">No. Good ones get re-worn, the rest go to recyclers. Where we don't know yet, we say "pending" instead of making it up.</span></p></details>
+<details><summary><span class="zh">鵲時會偷走我的衣架嗎？</span><span class="en">Will CheckTime steal my hangers?</span></summary><p><span class="zh">會。台灣藍鵲真的會撿鐵絲衣架築巢。請把衣架收好。</span><span class="en">Yes. Taiwan blue magpies really do build nests from wire hangers. Guard yours.</span></p></details>
+<details><summary><span class="zh">點數可以換現金嗎？</span><span class="en">Can I cash out points?</span></summary><p><span class="zh">不行。我們也很窮。</span><span class="en">No. We're broke too.</span></p></details>
+</div>
+</div></div>
+</section>
+
+<!-- STORY -->
+<section class="view" id="v-story">
+<div class="band"><div class="wrap two">
+<div>
+<h1><span class="zh">這一袋，該丟哪裡？</span><span class="en">Where does this bag go?</span></h1>
+<p><span class="zh">每次大掃除，創辦人 Tellus 都面對同一個問題：舊衣丟垃圾，還是丟回收箱？查了資料才知道，台灣回收的舊衣只有三到四成能再被穿，全球能回收做成新衣的不到 1%。</span><span class="en">Every spring clean, founder Tellus faced the same bag of old clothes: bin or donation box? It turns out only 30–40% of clothes collected in Taiwan get worn again, and under 1% worldwide become new clothes.</span></p>
+<p><span class="zh">問題出在沒人知道一件衣服是什麼做的，也沒人知道它最後去了哪裡。TaiMean 想從最日常的基本款開始，把這兩件事做清楚。</span><span class="en">Nobody knows what a garment is made of, or where it ends up. TaiMean starts with everyday basics and gets both right.</span></p>
+<p class="note"><span class="zh">數據來源：TVBS（2026-07）、Ellen MacArthur 基金會（經 McKinsey 引述）。</span><span class="en">Sources: TVBS (2026-07); Ellen MacArthur Foundation via McKinsey.</span></p>
+</div>
+<img src="img/m4.png" alt="鵲時 CheckTime 驚訝的表情" style="max-width:min(380px,80%);margin-inline:auto">
+</div></div>
+<div class="band" style="background:var(--soft)"><div class="wrap two">
+<img src="img/print2.png" alt="鵲時 CheckTime 印花" style="max-width:min(440px,90%);margin-inline:auto">
+<div>
+<h2>Taiwan Meaning × Right Timing</h2>
+<p><span class="zh">TaiMean 取自「台灣價值」與「正是時候」。我們靠賣衣服賺錢，回收則向既有回收廠購買處理服務，自己不蓋工廠，因為沒錢。</span><span class="en">TaiMean = Taiwan Meaning × Right Timing. We earn from selling clothes and pay existing recyclers to process returns. We don't build factories. We can't afford one.</span></p>
+<h3><span class="zh">吉祥物：鵲時 CheckTime</span><span class="en">Mascot: CheckTime</span></h3>
+<p><span class="zh">一隻活潑的台灣藍鵲，會撿都市裡曬衣服的鐵絲衣架來築巢，是全台灣最懂衣架的鳥。官方說法：牠不在這裡。</span><span class="en">A lively Taiwan blue magpie that builds nests from wire clothes hangers. The most hanger-literate bird in Taiwan. Official position: it is not here.</span></p>
+<p><span class="zh">創辦人：</span><span class="en">Founder: </span><span class="handle">@Tellus&amp;CheckTime_is_not_here</span></p>
+</div>
+</div></div>
+</section>
+
+<!-- RETURNS -->
+<section class="view" id="v-returns"><div class="band"><div class="wrap" style="max-width:820px">
+<h1><span class="zh">退換貨說明</span><span class="en">Returns and exchanges</span></h1>
+<p class="joke"><span class="zh">反正我們不會出貨，所以你也不用退。但規則還是寫給你看。</span><span class="en">We don't actually ship, so you'll never need this. Rules anyway.</span></p>
+<h3><span class="zh">七天鑑賞期</span><span class="en">7-day cooling-off</span></h3>
+<p><span class="zh">線上購買的商品，依《消費者保護法》享有收到商品後七天的猶豫期，可無條件退貨。請保持商品全新、吊牌與包裝完整。</span><span class="en">Under Taiwan's Consumer Protection Act, online purchases can be returned within 7 days of delivery, no reason needed. Keep items unworn with tags and packaging.</span></p>
+<h3><span class="zh">換尺寸</span><span class="en">Size swaps</span></h3>
+<p><span class="zh">收到 14 天內可免費換一次尺寸，限同款同色。吃太飽想換鵲時 size，也可以。</span><span class="en">One free size swap within 14 days, same style and colour. Upgrading to CheckTime size after a big dinner is fine.</span></p>
+<h3><span class="zh">怎麼申請</span><span class="en">How to ask</span></h3>
+<ol><li><span class="zh">到「聯絡我們」填表，類型選「退換貨」，附上訂單編號。</span><span class="en">Use the Contact form, pick "Returns", add your order number.</span></li><li><span class="zh">我們會在 2 個工作天內回覆。</span><span class="en">We reply within 2 working days.</span></li><li><span class="zh">收到退貨並確認後，7 個工作天內原路退款。</span><span class="en">Refunds go back to your original payment within 7 working days of receipt.</span></li></ol>
+<h3><span class="zh">不能退的情況</span><span class="en">Not returnable</span></h3>
+<p><span class="zh">已穿著、洗過，或被鵲時拆走織標的商品。</span><span class="en">Worn, washed, or labels removed (by you or by CheckTime).</span></p>
+<h3><span class="zh">退貨和回收不一樣</span><span class="en">Returns are not take-backs</span></h3>
+<p><span class="zh">退貨是退回全新商品拿回錢；回收是把穿過的衣服帶回來換點數。</span><span class="en">A return is a new item for a refund. A take-back is a worn item for points.</span></p>
+</div></div></section>
+
+<!-- CONTACT -->
+<section class="view" id="v-contact"><div class="band"><div class="wrap two" style="align-items:start">
+<div>
+<h1><span class="zh">聯絡我們</span><span class="en">Contact</span></h1>
+<p><span class="zh">想合作、問尺寸、想投資（拜託），都歡迎留言。</span><span class="en">Partnerships, sizing, investment (please): leave a message.</span></p>
+<p><b>Email</b>　donotcallme@email.com</p>
+<p><b><span class="zh">創辦人</span><span class="en">Founder</span></b>　<span class="handle">@Tellus&amp;CheckTime_is_not_here</span></p>
+<p class="note"><span class="zh">電話？Email 都寫 do not call me 了。</span><span class="en">Phone number? The email literally says do not call me.</span></p>
+<img src="img/m2.png" alt="鵲時 CheckTime 張嘴呼喊" style="max-width:240px">
+</div>
+<form class="form" id="cf">
+<div><label class="lbl" for="cn"><span class="zh">姓名</span><span class="en">Name</span></label><input id="cn" required></div>
+<div><label class="lbl" for="ce">Email</label><input id="ce" type="email" required></div>
+<div><label class="lbl" for="ct"><span class="zh">問題類型</span><span class="en">Topic</span></label><select id="ct"></select></div>
+<div><label class="lbl" for="cm"><span class="zh">內容</span><span class="en">Message</span></label><textarea id="cm" rows="5" required></textarea></div>
+<button class="btn"><span class="zh">送出</span><span class="en">Send</span></button>
+<div id="cok"></div>
+</form>
+</div></div></section>
+</main>
+
+<footer class="band"><div class="wrap">
+<div><img src="img/logo-c.png" alt="TaiMean" style="height:40px;width:auto;filter:brightness(0) invert(1)"><p style="margin-top:12px"><span class="zh">穿到不要，帶回來。衣架留給鵲時。</span><span class="en">Done wearing it? Bring it back. Leave the hangers for CheckTime.</span></p><p class="note" style="color:#bcd0c3"><span class="zh">本網站為課堂募資提案展示用，不會收款也不會出貨。</span><span class="en">A classroom pitch demo. No payments are taken and nothing ships.</span></p><p style="color:#fff">donotcallme@email.com</p></div>
+<div><b><span class="zh">商店</span><span class="en">Shop</span></b><a href="#shop"><span class="zh">全部商品</span><span class="en">All products</span></a><a href="#recycle"><span class="zh">回收點數</span><span class="en">Take-back points</span></a></div>
+<div><b><span class="zh">關於</span><span class="en">About</span></b><a href="#story"><span class="zh">品牌故事</span><span class="en">Our story</span></a><a href="#returns"><span class="zh">退換貨</span><span class="en">Returns</span></a><a href="#contact"><span class="zh">聯絡我們</span><span class="en">Contact</span></a></div>
+</div></footer>
+
+<div class="shade" id="shade"></div>
+<aside class="drawer" id="drawer" aria-label="Cart">
+<div class="dh"><h3 style="margin:0"><span class="zh">購物車</span><span class="en">Cart</span></h3><button class="x" id="closeCart" aria-label="Close">×</button></div>
+<div class="items" id="items"></div>
+<div class="df" id="df"></div>
+</aside>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+const T=(z,e)=>`<span class="zh">${z}</span><span class="en">${e}</span>`;
+let lang='zh';try{lang=localStorage.getItem('tm-lang')||'zh'}catch(e){}
+const P=[
+{id:'jacket',name:['TaiMean 機能外套','TaiMean Utility Jacket'],cat:['外套','Jackets'],price:1290,colors:[{n:['米色','Beige'],c:'#d9cdb4',img:'jacket'}],desc:['輕量防潑水的日常外套，胸前是 TaiMean 圓形章。通勤、騎車、下雨天都能穿；颱風天請待在家。','A light, water-repellent everyday jacket with the TaiMean badge. Commute, ride, get rained on. In a typhoon, stay home.']},
+{id:'tee-official',name:['TaiMean 官方特典款 T-shirt','TaiMean Official Tee'],cat:['T-shirt','Tees'],price:490,colors:[{n:['白','White'],c:'#f4f4f2',img:'tw'},{n:['黑','Black'],c:'#1d1d1d',img:'tb'}],desc:['穿上它，你就是 TaiMean 的行走廣告看板。我們不付廣告費，但會很感謝你。','Wear it and you become a walking TaiMean billboard. We will not pay you, but we will be grateful.']},
+{id:'polo',name:['鵲時 Polo 衫','CheckTime Polo'],cat:['Polo','Polos'],price:690,colors:[{n:['白','White'],c:'#f4f4f2',img:'polo'}],desc:['胸前繡上鵲時。穿去上班，老闆會以為你很準時。','CheckTime embroidered on the chest. Your boss will assume you are always on time.']},
+{id:'tee-bird',name:['鵲時 T-shirt','CheckTime Tee'],cat:['T-shirt','Tees'],price:490,colors:[{n:['白','White'],c:'#f4f4f2',img:'qw'},{n:['綠','Green'],c:'#2c5443',img:'qg'}],desc:['鵲時比讚大圖印花，代表牠覺得你今天穿得不錯。綠色款是品牌色。','A big thumbs-up from CheckTime: it thinks you look good today. Green is the brand colour.']}];
+const SIZES=['S','M','L','XL','XXL','3XL'];
+const sz=s=>s==='3XL'?T('鵲時 size','CheckTime size'):s;
+// 一般成衣店常見的中性版 T 恤尺寸（cm），僅供展示
+const CHART=[['S',96,66,44],['M',102,69,46],['L',108,72,48],['XL',114,75,50],['XXL',120,77,52],['3XL',126,79,54]];
+const TRACK={'TM-A01-0017':{p:['鵲時 T-shirt（綠）','CheckTime Tee (green)'],s:[['2026-03-02',['線上售出','Sold online']],['2026-11-18',['在市集快閃帶回，入帳 50 點','Returned at a market pop-up, +50 points']],['2026-11-20',['拆標檢查：狀況良好，可再穿','Label removed, checked: still wearable']],['2026-11-28',['進入二手再穿通路','Sent to a second-hand channel'],1]]},
+'TM-B02-0233':{p:['TaiMean 機能外套（米色）','Utility Jacket (beige)'],s:[['2026-02-14',['門市售出','Sold in store']],['2026-10-05',['門市帶回，入帳 50 點','Returned in store, +50 points']],['2026-10-07',['拆標檢查：不可再穿','Label removed, checked: not wearable']],['2026-10-21',['送交合作回收廠','Sent to a partner recycler'],1],[['待查','Pending'],['再生原料去向','Where the recycled fibre goes']]]},
+'TM-CHECKTIME':{p:['一個鐵絲衣架','One wire hanger'],s:[['2026-04-01',['掛在陽台曬衣服','Hanging on a balcony']],['2026-04-01',['被一隻藍鵲叼走','Taken by a blue magpie']],['2026-04-02',['成為鳥巢的一部分','Became part of a nest'],1],[['待查','Pending'],['鵲時說牠不在這裡','CheckTime says it is not here']]]}};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nt=n=>'NT$'+n.toLocaleString('en-US');
+const L=a=>Array.isArray(a)?T(a[0],a[1]):esc(a);
+const tx=a=>Array.isArray(a)?a[lang==='en'?1:0]:a;
+let cart=[];try{cart=JSON.parse(localStorage.getItem('tm-cart')||'[]').filter(x=>P.some(p=>p.id===x.id))}catch(e){}
+const save=()=>{try{localStorage.setItem('tm-cart',JSON.stringify(cart))}catch(e){}};
+let tt;const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2400)};
+// clothesline
+const HANGER='<svg viewBox="0 0 100 46" aria-hidden="true"><path d="M50 18 C50 10 58 10 58 5 C58 0 50 -1 47 4" fill="none" stroke="#cfd6d2" stroke-width="3"/><path d="M50 18 L6 42 L94 42 Z" fill="none" stroke="#cfd6d2" stroke-width="3" stroke-linejoin="round"/></svg>';
+$('#hangs').innerHTML=[['tw','-0.4s',['官方特典 T','Official Tee']],['qg','-1.6s',['鵲時 T','CheckTime Tee']],['jacket','-2.4s',['機能外套','Utility Jacket']]].map(h=>`<figure class="hang" style="--d:${h[1]}">${HANGER}<img src="img/${h[0]}.jpg" alt="${esc(h[2][0])}"><figcaption>${L(h[2])}</figcaption></figure>`).join('')+
+`<figure class="hang empty" style="--d:-1s">${HANGER}</figure>`;
+$('#hangs').insertAdjacentHTML('afterend',`<div class="bird"><div class="bubble">${T('這個衣架<br>我要了','Mine.<br>That hanger.')}</div><img src="img/m1-c.png" alt="鵲時 CheckTime 比讚"></div>`);
+const card=p=>`<a class="card" href="#p-${p.id}"><div class="ph"><img loading="lazy" src="img/${p.colors[0].img}.jpg" alt="${esc(p.name[0])}"></div><h3>${L(p.name)}</h3><span class="price">${nt(p.price)}</span><div class="dots">${p.colors.map(c=>`<span class="dot" title="${esc(c.n[0])}" style="background:${c.c}"></span>`).join('')}</div></a>`;
+$('#feat').innerHTML=P.map(card).join('');
+let f=-1;
+const cats=[...new Set(P.map(p=>p.cat[0]))].map(z=>P.find(p=>p.cat[0]===z).cat);
+const drawList=()=>{$('#filters').innerHTML=[['全部','All'],...cats].map((c,i)=>`<button class="chip${i-1===f?' on':''}" data-i="${i-1}">${L(c)}</button>`).join('');$('#list').innerHTML=P.filter(p=>f<0||p.cat[0]===cats[f][0]).map(card).join('')};
+$('#filters').addEventListener('click',e=>{const b=e.target.closest('button');if(b){f=+b.dataset.i;drawList()}});
+drawList();
+// ads carousel
+const tr=$('#track'),slides=[...tr.children];let ai=0;
+const go=i=>{ai=(i+slides.length)%slides.length;tr.scrollTo({left:slides[ai].offsetLeft-tr.offsetLeft,behavior:'smooth'})};
+$('#prev').onclick=()=>go(ai-1);$('#next').onclick=()=>go(ai+1);
+tr.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(ai+1);if(e.key==='ArrowLeft')go(ai-1)});
+tr.addEventListener('scroll',()=>{ai=Math.round(tr.scrollLeft/tr.clientWidth);[...$('#pips').children].forEach((p,i)=>p.classList.toggle('on',i===ai))},{passive:true});
+// product page
+let sel={};
+const drawProduct=id=>{
+ const p=P.find(x=>x.id===id);if(!p){location.hash='shop';return}
+ if(sel.id!==id)sel={id,ci:0,size:'M',q:1};
+ const c=p.colors[sel.ci];
+ $('#pd').innerHTML=`<p><a href="#shop">← ${T('回到商品','Back to shop')}</a></p><div class="pd"><div class="gal"><img src="img/${c.img}.jpg" alt="${esc(p.name[0])} ${esc(c.n[0])}"></div>
+ <div><h1 style="font-size:clamp(28px,4vw,40px)">${L(p.name)}</h1><p><span class="price" style="font-size:24px">${nt(p.price)}</span></p><p>${L(p.desc)}</p>
+ <div class="opt"><span class="lbl">${T('顏色','Colour')}：${L(c.n)}</span><div class="sw" id="cs">${p.colors.map((x,i)=>`<button data-i="${i}" class="${i===sel.ci?'on':''}"><span class="dot" style="background:${x.c};margin-right:6px"></span>${L(x.n)}</button>`).join('')}</div></div>
+ <div class="opt"><span class="lbl">${T('尺寸','Size')}</span><div class="sw" id="ss">${SIZES.map(s=>`<button data-s="${s}" class="${s===sel.size?'on':''}">${sz(s)}</button>`).join('')}</div>${sel.size==='3XL'?`<p class="joke" style="margin-top:8px">${T('鵲時 size＝3XL，專為吃太飽的藍鵲設計。','CheckTime size = 3XL, for magpies who ate too much.')}</p>`:''}</div>
+ <div class="opt"><span class="lbl">${T('數量','Quantity')}</span><div class="qty"><button id="qm" aria-label="-">−</button><span style="min-width:2em;text-align:center">${sel.q}</span><button id="qp" aria-label="+">+</button></div></div>
+ <button class="btn" id="add" style="width:100%">${T('加入購物車','Add to cart')}</button>
+ <div class="tag"><b>${T('織標資訊','Label info')}</b><br>${T('材質：100% 聚酯（單一材質）','Fabric: 100% polyester (single fibre)')}<br>${T('下擺內側有二維碼與短序號，穿到不要可帶回換 50 點。','QR code and serial inside the hem. Bring it back for 50 points.')}<br><a href="#recycle">${T('回收點數怎麼算','How points work')}</a></div>
+ <details open><summary>${T('尺寸表（cm）','Size chart (cm)')}</summary><div class="scroll"><table><thead><tr><th>${T('尺寸','Size')}</th><th class="n">${T('胸圍','Chest')}</th><th class="n">${T('衣長','Length')}</th><th class="n">${T('肩寬','Shoulder')}</th></tr></thead><tbody>${CHART.map(r=>`<tr class="${r[0]===sel.size?'hl':''}"><td>${sz(r[0])}</td><td class="n">${r[1]}</td><td class="n">${r[2]}</td><td class="n">${r[3]}</td></tr>`).join('')}</tbody></table></div><p class="note" style="margin-top:8px">${T('參考一般成衣尺寸，平量誤差約 ±2 cm。','Based on typical retail sizing, measured flat, ±2 cm.')}</p></details>
+ <details><summary>${T('洗滌與保養','Care')}</summary><p>${T('冷水洗、反面晾乾。不要拆織標，回收時要掃碼。也不要拿去給鵲時築巢。','Wash cold, dry inside out. Keep the label for take-back. Do not donate it to a magpie nest.')}</p></details>
+ </div></div>`;
+ $('#cs').onclick=e=>{const b=e.target.closest('button');if(b){sel.ci=+b.dataset.i;drawProduct(id)}};
+ $('#ss').onclick=e=>{const b=e.target.closest('button');if(b){sel.size=b.dataset.s;drawProduct(id)}};
+ $('#qm').onclick=()=>{sel.q=Math.max(1,sel.q-1);drawProduct(id)};$('#qp').onclick=()=>{sel.q=Math.min(9,sel.q+1);drawProduct(id)};
+ $('#add').onclick=()=>{const k=`${p.id}|${sel.ci}|${sel.size}`;const ex=cart.find(x=>x.k===k);if(ex)ex.q+=sel.q;else cart.push({k,id:p.id,ci:sel.ci,size:sel.size,q:sel.q});save();drawCart();toast(`${tx(['已加入','Added'])}：${tx(p.name)}（${tx(c.n)}／${sel.size==='3XL'?tx(['鵲時 size','CheckTime size']):sel.size}）`)};
+};
+// cart
+let pts=0,step='cart',coupon=true;
+const drawCart=()=>{
+ const n=cart.reduce((a,x)=>a+x.q,0);$('#cnt').textContent=n;$('#cnt').hidden=!n;
+ if(step==='done'){$('#items').innerHTML=`<div class="egg"><img src="img/m5.png" alt="鵲時說謝謝" style="max-width:200px;margin:0 auto"><h3>${T('恭喜你發現彩蛋★','You found the Easter egg ★')}</h3><p>${T('不是吧你還真下單了，我是不會出貨的！！','Wait, you actually ordered? I am NOT shipping this!!')}</p></div>`;$('#df').innerHTML=`<button class="btn" style="width:100%" id="again">${T('好吧，繼續逛','Fine, keep browsing')}</button>`;$('#again').onclick=()=>{step='cart';closeCart();drawCart()};return}
+ if(!cart.length){$('#items').innerHTML=`<p style="padding:24px 0">${T('購物車是空的，跟鵲時的巢一樣（沒有衣架的話）。','Your cart is empty, like a magpie nest without hangers.')}</p><a class="btn ghost" href="#shop">${T('去逛逛','Go shopping')}</a>`;$('#df').innerHTML='';return}
+ $('#items').innerHTML=cart.map((x,i)=>{const p=P.find(y=>y.id===x.id),c=p.colors[x.ci]||p.colors[0];return`<div class="it"><img src="img/${c.img}.jpg" alt=""><div><b>${L(p.name)}</b><div class="note">${L(c.n)}／${sz(x.size)}</div><div class="qty"><button data-i="${i}" data-d="-1" aria-label="-">−</button><span style="min-width:1.6em;text-align:center">${x.q}</span><button data-i="${i}" data-d="1" aria-label="+">+</button></div></div><span class="price">${nt(p.price*x.q)}</span></div>`}).join('');
+ const sub=cart.reduce((a,x)=>a+P.find(y=>y.id===x.id).price*x.q,0);
+ const cap=Math.min(200,Math.floor(sub*.3));pts=Math.min(pts,cap);
+ const free=sub>=1000||(coupon&&sub>=600);const ship=free?0:80;
+ $('#df').innerHTML=`<div class="row"><span>${T('小計','Subtotal')}</span><span class="price">${nt(sub)}</span></div>
+ <label class="lbl" for="pt" style="font-weight:500;margin-top:8px">${T(`使用回收點數（示範帳戶 200 點，本單最多 ${cap} 點）`,`Use points (demo balance 200, max ${cap} here)`)}</label><input id="pt" type="number" min="0" max="${cap}" value="${pts}" style="width:100%">
+ <label class="chk"><input type="checkbox" id="cp" ${coupon?'checked':''}>${T('使用新會員免運券（滿 NT$600）','Use new-member free shipping coupon (orders NT$600+)')}</label>
+ <div class="row"><span>${T('點數折抵','Points')}</span><span class="price">−${nt(pts)}</span></div>
+ <div class="row"><span>${T('運費','Shipping')}</span><span class="price">${ship?nt(ship):T('免運','Free')}</span></div>
+ <div class="row" style="font-size:20px;font-weight:700"><span>${T('合計','Total')}</span><span class="price">${nt(sub-pts+ship)}</span></div>
+ <p class="note">${T('運費 NT$80，全館滿 NT$1,000 免運；首次註冊送滿 NT$600 免運券。','Shipping NT$80, free over NT$1,000. New members get a free-shipping coupon for orders over NT$600.')}</p>
+ <button class="btn" id="co" style="width:100%">${T('結帳','Check out')}</button>`;
+ $('#pt').onchange=e=>{pts=Math.max(0,Math.min(Math.floor(+e.target.value||0),cap));drawCart()};
+ $('#cp').onchange=e=>{coupon=e.target.checked;drawCart()};
+ $('#co').onclick=()=>{cart=[];pts=0;save();step='done';drawCart()};
+};
+$('#items').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;const x=cart[+b.dataset.i];x.q+=+b.dataset.d;if(x.q<1)cart.splice(+b.dataset.i,1);save();drawCart()});
+$('#items').addEventListener('click',e=>{if(e.target.closest('a'))closeCart()});
+const openCart=()=>{$('#drawer').classList.add('on');$('#shade').classList.add('on')};
+const closeCart=()=>{$('#drawer').classList.remove('on');$('#shade').classList.remove('on')};
+$('#openCart').onclick=openCart;$('#closeCart').onclick=closeCart;$('#shade').onclick=closeCart;
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCart()});
+// points calc
+const calc=()=>{const n=+$('#n').value,v=n*50;$('#nv').textContent=n;$('#pv').textContent=v.toLocaleString('en-US');const need=Math.ceil(v/.3);const pct=Math.min(100,Math.round(v/490*100));
+ $('#pe').innerHTML=T(`等於一件鵲時 T-shirt 的 ${pct}%${pct>=100?'，可以白拿一件（如果我們有出貨的話）':''}。全部用完的話，單筆訂單要滿 ${nt(need)}。`,`That's ${pct}% of a CheckTime Tee${pct>=100?' (a free one, if we shipped)':''}. To use it all in one order, spend ${nt(need)}.`)};
+$('#n').oninput=calc;calc();
+// tracking
+$('#trk').onsubmit=e=>{e.preventDefault();const k=$('#sn').value.trim().toUpperCase();const d=TRACK[k];
+ $('#tr').innerHTML=d?`<h3>${L(d.p)}</h3><ol class="tl">${d.s.map(s=>`<li class="${s[2]?'now':''}">${L(s[1])}<small>${L(s[0])}</small></li>`).join('')}</ol><p class="note">${T('示範資料。','Sample data.')}</p>`:`<p>${T(`找不到序號「${esc(k)}」，可能被鵲時叼走了。`,`No serial "${esc(k)}". CheckTime may have taken it.`)}</p>`};
+// contact
+const TOPICS=[['商品與尺寸','Products and sizing'],['訂單','Orders'],['退換貨','Returns'],['舊衣回收與點數','Take-back and points'],['合作與投資（拜託）','Partnerships and investment (please)'],['檢舉鵲時偷衣架','Report CheckTime for hanger theft']];
+const drawTopics=()=>{const v=$('#ct').selectedIndex;$('#ct').innerHTML=TOPICS.map(t=>`<option>${esc(tx(t))}</option>`).join('');$('#ct').selectedIndex=Math.max(0,v)};
+$('#cf').onsubmit=e=>{e.preventDefault();$('#cok').innerHTML=`<div class="ok">${T(`謝謝 ${esc($('#cn').value)}，收到了。不過這是展示網站，訊息不會真的寄出。`,`Thanks, ${esc($('#cn').value)}. Got it. This is a demo, so nothing is actually sent.`)}</div>`;e.target.reset()};
+// language
+const setLang=l=>{lang=l;document.documentElement.lang=l==='en'?'en':'zh-Hant';try{localStorage.setItem('tm-lang',l)}catch(e){}drawTopics();document.title=l==='en'?'TaiMean Shop':'TaiMean 官網商城'};
+$('#lang').onclick=()=>setLang(lang==='en'?'zh':'en');
+setLang(lang);
+// routing
+const views=['home','shop','recycle','story','returns','contact'];
+const route=()=>{const h=location.hash.slice(1)||'home';const v=h.startsWith('p-')?'product':(views.includes(h)?h:'home');
+ document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
+ document.querySelectorAll('#links a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+(v==='product'?'shop':v)));
+ if(v==='product')drawProduct(h.slice(2));closeCart();window.scrollTo(0,0)};
+window.addEventListener('hashchange',route);route();drawCart();
+}
+</script>
+</body>
+</html>
