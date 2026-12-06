@@ -315,7 +315,7 @@ footer b{display:block;margin-bottom:6px;color:var(--rope)}
 <!-- RETURNS -->
 <section class="view" id="v-returns"><div class="band"><div class="wrap" style="max-width:820px">
 <h1><span class="zh">退換貨說明</span><span class="en">Returns and exchanges</span></h1>
-<p class="joke"><span class="zh">反正我們不會出貨，所以你也不用退。但規則還是寫給你看。</span><span class="en">We don't actually ship, so you'll never need this. Rules anyway.</span></p>
+<p class="joke"><span class="zh">反正我們不會出貨，所以你也不用退。但規則還是寫給你看，不用謝。</span><span class="en">We don't actually ship, so you'll never need this. Here are the rules anyway. You're welcome.</span></p>
 <h3><span class="zh">七天鑑賞期</span><span class="en">7-day cooling-off</span></h3>
 <p><span class="zh">線上購買的商品，依《消費者保護法》享有收到商品後七天的猶豫期，可無條件退貨。請保持商品全新、吊牌與包裝完整。</span><span class="en">Under Taiwan's Consumer Protection Act, online purchases can be returned within 7 days of delivery, no reason needed. Keep items unworn with tags and packaging.</span></p>
 <h3><span class="zh">換尺寸</span><span class="en">Size swaps</span></h3>
@@ -464,7 +464,7 @@ $('#trk').onsubmit=e=>{e.preventDefault();const k=$('#sn').value.trim().toUpperC
 // contact
 const TOPICS=[['商品與尺寸','Products and sizing'],['訂單','Orders'],['退換貨','Returns'],['舊衣回收與點數','Take-back and points'],['合作與投資（拜託）','Partnerships and investment (please)'],['檢舉鵲時偷衣架','Report CheckTime for hanger theft']];
 const drawTopics=()=>{const v=$('#ct').selectedIndex;$('#ct').innerHTML=TOPICS.map(t=>`<option>${esc(tx(t))}</option>`).join('');$('#ct').selectedIndex=Math.max(0,v)};
-$('#cf').onsubmit=e=>{e.preventDefault();$('#cok').innerHTML=`<div class="ok">${T(`謝謝 ${esc($('#cn').value)}，收到了。不過這是展示網站，訊息不會真的寄出。`,`Thanks, ${esc($('#cn').value)}. Got it. This is a demo, so nothing is actually sent.`)}</div>`;e.target.reset()};
+$('#cf').onsubmit=e=>{e.preventDefault();const nm=esc($('#cn').value),rep=$('#ct').selectedIndex===TOPICS.length-1;$('#cok').innerHTML=`<div class="ok">${rep?T(`謝謝 ${nm}，我不會收到。不過你還想偷檢舉啊，抓到！`,`Thanks, ${nm}. I won't get this. But trying to report CheckTime behind its back? Caught you!`):T(`謝謝 ${nm}，我不會收到，這只是展示網站而已！！但可以偷告訴你彩蛋在購物車裡。`,`Thanks, ${nm}. I won't get this, it's only a demo site!! But psst: there's an Easter egg in the cart.`)}</div>`;e.target.reset()};
 // language
 const setLang=l=>{lang=l;document.documentElement.lang=l==='en'?'en':'zh-Hant';try{localStorage.setItem('tm-lang',l)}catch(e){}drawTopics();document.title=l==='en'?'TaiMean Shop':'TaiMean 官網商城'};
 $('#lang').onclick=()=>setLang(lang==='en'?'zh':'en');
