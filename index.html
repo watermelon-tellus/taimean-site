@@ -53,6 +53,20 @@ html:not(:lang(en)) .lang .lo-zh,html:lang(en) .lang .lo-en{background:var(--g2)
 .lang:hover .lo{background:var(--line)}
 html:not(:lang(en)) .lang:hover .lo-zh,html:lang(en) .lang:hover .lo-en{background:var(--g3);color:#fff}
 .btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.birdbtn{display:grid;place-items:center;width:44px;height:44px;flex:none;border-radius:50%;border:2px solid var(--line);background:transparent;color:var(--blue);cursor:pointer;transition:background-color .2s,color .2s,border-color .2s}
+.birdbtn:hover{background:var(--blue);border-color:var(--blue);color:#fff}
+.birdbtn .ic{width:22px;height:22px}
+dialog.bird{width:min(560px,calc(100% - 32px));max-height:min(86vh,720px);padding:0;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);overflow:hidden}
+dialog.bird[open]{display:flex;flex-direction:column}
+dialog.bird::backdrop{background:rgba(0,0,0,.45)}
+.bird .bb{padding:18px 22px 22px;overflow:auto}
+.bird .bm{float:right;width:112px;height:auto;margin:0 0 8px 14px}
+.bird .lead2{margin:0 0 14px;font-weight:500}
+.bird dl{margin:0;clear:both}
+.bird dt{font-weight:700;color:var(--blue);margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.bird dd{margin:4px 0 0}
+.bird .note{margin:16px 0 0}
+footer .wrap.copy{display:block;margin-top:28px;padding-top:16px;border-top:1px solid rgba(255,255,255,.18);font-size:14px;color:#bcd0c3}
 .cartbtn{position:relative}
 .cartbtn b{position:absolute;top:-6px;right:-6px;background:var(--red);color:#fff;border-radius:999px;font-size:13px;min-width:22px;height:22px;display:grid;place-items:center;padding:0 6px}
 .cartbtn b[hidden]{display:none}
@@ -179,7 +193,7 @@ footer b{display:block;margin-bottom:6px;color:var(--rope)}
 @media(max-width:860px){.hero .wrap,.pd,.two,.calc,.ad{grid-template-columns:minmax(0,1fr)}.ad img{max-height:380px}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}footer .wrap{grid-template-columns:1fr 1fr}}
 @media(max-width:860px){.hero .wrap>div:first-child{padding-bottom:0}.cl{padding-bottom:112px}.bird{right:-8px;width:120px}.bubble{font-size:13px;right:8%;bottom:94%}}
 @media(max-width:600px){.pillars,.steps{grid-template-columns:minmax(0,1fr)}.pillars{gap:28px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 14px}.card h3{font-size:16px}.links{order:3;flex-basis:100%;overflow-x:auto;flex-wrap:nowrap}.links a{flex:none}.nav .logo img{height:36px}.nav{gap:8px 10px}.nav .logo{margin-right:0}.tools{gap:6px}.tools .btn{padding:0 12px;gap:6px}.lang{padding-left:8px}.lang .ic{margin-right:3px}.lang .lo{padding:0 9px;font-size:14px}.nav{min-height:0}.nav .tools{margin-left:auto}footer .wrap{grid-template-columns:1fr}.hangs{gap:8px}.hang figcaption{font-size:13px}.bubble{padding:6px 10px}table{font-size:14px}}
-@media(max-width:430px){.lang{padding:3px}.lang .ic{display:none}.lang .lo{padding:0 8px;min-height:32px}.lang,.tools .btn{min-height:40px}.tools .btn{padding:0 10px;gap:5px;font-size:15px}.tools .ic{width:18px;height:18px}.tools{gap:5px}.nav .logo img{height:34px}}
+@media(max-width:430px){.lang{padding:3px}.lang .ic{display:none}.lang .lo{padding:0 8px;min-height:32px}.lang,.tools .btn{min-height:40px}.tools .btn{padding:0 10px;gap:5px;font-size:15px}.tools .ic{width:18px;height:18px}.tools{gap:5px}.nav .logo img{height:34px}.birdbtn{width:40px;height:40px}.birdbtn .ic{width:20px;height:20px}.cartbtn>span{display:none}.cartbtn{width:44px;padding:0!important}.bird .bm{width:84px}}
 </style>
 </head>
 <body>
@@ -193,8 +207,9 @@ footer b{display:block;margin-bottom:6px;color:var(--rope)}
 <a href="#contact"><span class="zh">聯絡我們</span><span class="en">Contact</span></a>
 </div>
 <div class="tools">
+<button class="birdbtn" id="openBird" aria-label="台灣藍鵲小知識 About the Taiwan blue magpie" title="台灣藍鵲小知識 · About the Taiwan blue magpie"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 7h.01"/><path d="M3.4 18H12a8 8 0 0 0 8-8V7a4 4 0 0 0-7.28-2.3L2 20"/><path d="m20 7 2 .5-2 .5"/><path d="M10 18v3"/><path d="M14 17.75V21"/><path d="M7 18a6 6 0 0 0 3.84-10.61"/></svg></button>
 <button class="lang" id="lang" aria-label="切換語言 Switch language"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg><span class="lo lo-zh">中文</span><span class="lo lo-en">EN</span></button>
-<button class="btn ghost cartbtn" id="openCart"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 3.5h3l2.4 11.2h10.4l2-8H6.6"/><circle cx="9.5" cy="19" r="1.6"/><circle cx="17" cy="19" r="1.6"/></svg><span class="zh">購物車</span><span class="en">Cart</span> <b id="cnt">0</b></button>
+<button class="btn ghost cartbtn" id="openCart" aria-label="購物車 Cart"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 3.5h3l2.4 11.2h10.4l2-8H6.6"/><circle cx="9.5" cy="19" r="1.6"/><circle cx="17" cy="19" r="1.6"/></svg><span class="zh">購物車</span><span class="en">Cart</span> <b id="cnt">0</b></button>
 </div>
 </nav></header>
 
@@ -353,7 +368,25 @@ footer b{display:block;margin-bottom:6px;color:var(--rope)}
 <div><img src="img/logo-c.png" alt="TaiMean" style="height:40px;width:auto;filter:brightness(0) invert(1)"><p style="margin-top:12px"><span class="zh">穿到不要，帶回來。衣架留給鵲時。</span><span class="en">Done wearing it? Bring it back. Leave the hangers for CheckTime.</span></p><p class="note" style="color:#bcd0c3"><span class="zh">本網站為永續金融導論課堂募資提案展示用，不會蒐集任何個人資訊。</span><span class="en">A pitch demo for the Introduction to Sustainable Finance class. No personal information is collected.</span></p><p style="color:#fff">donotcallme@email.com</p></div>
 <div><b><span class="zh">商店</span><span class="en">Shop</span></b><a href="#shop"><span class="zh">全部商品</span><span class="en">All products</span></a><a href="#recycle"><span class="zh">回收點數</span><span class="en">Take-back points</span></a></div>
 <div><b><span class="zh">關於</span><span class="en">About</span></b><a href="#story"><span class="zh">品牌故事</span><span class="en">Our story</span></a><a href="#returns"><span class="zh">退換貨</span><span class="en">Returns</span></a><a href="#contact"><span class="zh">聯絡我們</span><span class="en">Contact</span></a></div>
-</div></footer>
+</div>
+<div class="wrap copy"><span class="zh">此網站之公司LOGO、吉祥物以及文案，皆為創辦人 Tellus 本人親自設計，請勿盜用。</span><span class="en">The company logo, mascot and copy on this site were all designed by the founder, Tellus. Please do not use them without permission.</span></div>
+</footer>
+
+<dialog class="bird" id="bird" aria-labelledby="birdT">
+<div class="dh"><h3 id="birdT" style="margin:0"><span class="zh">台灣藍鵲小知識</span><span class="en">Meet the Taiwan blue magpie</span></h3><button class="x" id="closeBird" aria-label="關閉 Close">×</button></div>
+<div class="bb">
+<img src="img/m1-c.png" alt="鵲時 CheckTime" class="bm">
+<p class="lead2"><span class="zh">TaiMean 的吉祥物「鵲時」是一隻台灣藍鵲。為什麼是牠？因為牠跟衣架很熟。</span><span class="en">TaiMean&#39;s mascot CheckTime is a Taiwan blue magpie. Why this bird? Because it knows its way around a clothes hanger.</span></p>
+<dl>
+<dt><span class="zh">會拿衣架築巢</span><span class="en">It builds nests with hangers</span></dt><dd><span class="zh">住在都市的台灣藍鵲，被拍到用鐵絲衣架當鳥巢的骨架。台北還有住戶陽台的衣架一直不見，最後發現是牠叼走的。我們賣衣服，牠收衣架，分工明確。</span><span class="en">City-dwelling Taiwan blue magpies have been photographed using wire hangers as the frame of their nests. In Taipei, hangers kept vanishing from one balcony until the bird was caught in the act. We sell the clothes, it takes the hangers.</span></dd>
+<dt><span class="zh">台灣才有</span><span class="en">Found only in Taiwan</span></dt><dd><span class="zh">學名 <i>Urocissa caerulea</i>，是台灣特有種，又叫「長尾山娘」。藍身體、紅嘴、長尾巴，很好認。</span><span class="en"><i>Urocissa caerulea</i> is endemic to Taiwan, and is also called the &quot;long-tailed mountain lady&quot;. Blue body, red bill, long tail: hard to miss.</span></dd>
+<dt><span class="zh">是保育類</span><span class="en">It is protected</span></dt><dd><span class="zh">在台灣列為保育類野生動物（第三級，其他應予保育）。不能捕捉，也不能拆牠的巢。衣架被拿走了，就當作捐給牠。</span><span class="en">It is a protected species in Taiwan (Category III, other conservation-deserving wildlife). No catching it and no removing its nest. If it takes your hangers, call it a donation.</span></dd>
+<dt><span class="zh">很顧家</span><span class="en">It guards its family</span></dt><dd><span class="zh">繁殖季大約在 3 到 7 月。這段時間太靠近鳥巢，可能會被牠飛過來「巴頭」。</span><span class="en">Breeding season runs roughly March to July. Walk too close to a nest then and you may get swooped on the head.</span></dd>
+</dl>
+<p class="note"><span class="zh">整理自農業部保育類野生動物名錄、台北市動物保護處說明與新聞報導。</span><span class="en">Compiled from Taiwan&#39;s protected species list, Taipei City Animal Protection Office guidance and news reports.</span></p>
+</div>
+</dialog>
+
 
 <div class="shade" id="shade"></div>
 <aside class="drawer" id="drawer" aria-label="Cart">
@@ -452,6 +485,7 @@ $('#items').addEventListener('click',e=>{const b=e.target.closest('button[data-i
 $('#items').addEventListener('click',e=>{if(e.target.closest('a'))closeCart()});
 const openCart=()=>{$('#drawer').classList.add('on');$('#shade').classList.add('on')};
 const closeCart=()=>{$('#drawer').classList.remove('on');$('#shade').classList.remove('on')};
+$('#openBird').onclick=()=>$('#bird').showModal();$('#closeBird').onclick=()=>$('#bird').close();$('#bird').addEventListener('click',e=>{if(e.target===e.currentTarget)e.currentTarget.close()});
 $('#openCart').onclick=openCart;$('#closeCart').onclick=closeCart;$('#shade').onclick=closeCart;
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCart()});
 // points calc
