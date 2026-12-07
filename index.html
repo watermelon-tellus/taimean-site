@@ -56,6 +56,14 @@ html:not(:lang(en)) .lang:hover .lo-zh,html:lang(en) .lang:hover .lo-en{backgrou
 .birdbtn{display:grid;place-items:center;width:44px;height:44px;flex:none;border-radius:50%;border:2px solid var(--line);background:transparent;color:var(--blue);cursor:pointer;transition:background-color .2s,color .2s,border-color .2s}
 .birdbtn:hover{background:var(--blue);border-color:var(--blue);color:#fff}
 .birdbtn .ic{width:22px;height:22px}
+.birdbtn{position:relative}
+.birdbtn .ic{transform-origin:45% 85%;animation:sing 5s ease-in-out infinite}
+.birdbtn::before,.birdbtn::after{content:"\266A\FE0E";position:absolute;right:1px;top:1px;font:700 13px/1 system-ui,sans-serif;color:var(--blue);opacity:0;pointer-events:none;animation:note 5s ease-out infinite}
+.birdbtn::after{content:"\266B\FE0E";font-size:11px;right:-7px;top:7px;animation-delay:.3s}
+.birdbtn:hover .ic,.birdbtn:hover::before,.birdbtn:hover::after,.birdbtn:focus-visible .ic,.birdbtn:focus-visible::before,.birdbtn:focus-visible::after{animation-duration:1.8s}
+@keyframes sing{0%,56%,100%{transform:none}62%{transform:rotate(-12deg) translateY(-1px)}68%{transform:rotate(-5deg)}74%{transform:rotate(-12deg) translateY(-1px)}80%{transform:rotate(-5deg)}86%{transform:rotate(-10deg) translateY(-1px)}93%{transform:rotate(-2deg)}}
+@keyframes note{0%,58%{opacity:0;transform:translate(-3px,5px) scale(.5)}68%{opacity:1}94%,100%{opacity:0;transform:translate(7px,-9px) rotate(14deg) scale(1)}}
+@media(prefers-reduced-motion:reduce){.birdbtn .ic,.birdbtn::before,.birdbtn::after{animation:none}}
 dialog.facts{width:min(560px,calc(100% - 32px));max-height:min(86vh,720px);padding:0;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);overflow:hidden}
 dialog.facts[open]{display:flex;flex-direction:column}
 dialog.facts::backdrop{background:rgba(0,0,0,.45)}
