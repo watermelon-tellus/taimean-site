@@ -56,16 +56,16 @@ html:not(:lang(en)) .lang:hover .lo-zh,html:lang(en) .lang:hover .lo-en{backgrou
 .birdbtn{display:grid;place-items:center;width:44px;height:44px;flex:none;border-radius:50%;border:2px solid var(--line);background:transparent;color:var(--blue);cursor:pointer;transition:background-color .2s,color .2s,border-color .2s}
 .birdbtn:hover{background:var(--blue);border-color:var(--blue);color:#fff}
 .birdbtn .ic{width:22px;height:22px}
-dialog.bird{width:min(560px,calc(100% - 32px));max-height:min(86vh,720px);padding:0;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);overflow:hidden}
-dialog.bird[open]{display:flex;flex-direction:column}
-dialog.bird::backdrop{background:rgba(0,0,0,.45)}
-.bird .bb{padding:18px 22px 22px;overflow:auto}
-.bird .bm{float:right;width:112px;height:auto;margin:0 0 8px 14px}
-.bird .lead2{margin:0 0 14px;font-weight:500}
-.bird dl{margin:0;clear:both}
-.bird dt{font-weight:700;color:var(--blue);margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
-.bird dd{margin:4px 0 0}
-.bird .note{margin:16px 0 0}
+dialog.facts{width:min(560px,calc(100% - 32px));max-height:min(86vh,720px);padding:0;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);overflow:hidden}
+dialog.facts[open]{display:flex;flex-direction:column}
+dialog.facts::backdrop{background:rgba(0,0,0,.45)}
+.facts .bb{padding:18px 22px 22px;overflow:auto;min-height:0;flex:1 1 auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.facts .bm{float:right;width:112px;height:auto;margin:0 0 8px 14px}
+.facts .lead2{margin:0 0 14px;font-weight:500}
+.facts dl{margin:0;clear:both}
+.facts dt{font-weight:700;color:var(--blue);margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.facts dd{margin:4px 0 0}
+.facts .note{margin:16px 0 0}
 footer .wrap.copy{display:block;margin-top:28px;padding-top:16px;border-top:1px solid rgba(255,255,255,.18);font-size:14px;color:#bcd0c3}
 .cartbtn{position:relative}
 .cartbtn b{position:absolute;top:-6px;right:-6px;background:var(--red);color:#fff;border-radius:999px;font-size:13px;min-width:22px;height:22px;display:grid;place-items:center;padding:0 6px}
@@ -193,7 +193,7 @@ footer b{display:block;margin-bottom:6px;color:var(--rope)}
 @media(max-width:860px){.hero .wrap,.pd,.two,.calc,.ad{grid-template-columns:minmax(0,1fr)}.ad img{max-height:380px}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}footer .wrap{grid-template-columns:1fr 1fr}}
 @media(max-width:860px){.hero .wrap>div:first-child{padding-bottom:0}.cl{padding-bottom:112px}.bird{right:-8px;width:120px}.bubble{font-size:13px;right:8%;bottom:94%}}
 @media(max-width:600px){.pillars,.steps{grid-template-columns:minmax(0,1fr)}.pillars{gap:28px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 14px}.card h3{font-size:16px}.links{order:3;flex-basis:100%;overflow-x:auto;flex-wrap:nowrap}.links a{flex:none}.nav .logo img{height:36px}.nav{gap:8px 10px}.nav .logo{margin-right:0}.tools{gap:6px}.tools .btn{padding:0 12px;gap:6px}.lang{padding-left:8px}.lang .ic{margin-right:3px}.lang .lo{padding:0 9px;font-size:14px}.nav{min-height:0}.nav .tools{margin-left:auto}footer .wrap{grid-template-columns:1fr}.hangs{gap:8px}.hang figcaption{font-size:13px}.bubble{padding:6px 10px}table{font-size:14px}}
-@media(max-width:430px){.lang{padding:3px}.lang .ic{display:none}.lang .lo{padding:0 8px;min-height:32px}.lang,.tools .btn{min-height:40px}.tools .btn{padding:0 10px;gap:5px;font-size:15px}.tools .ic{width:18px;height:18px}.tools{gap:5px}.nav .logo img{height:34px}.birdbtn{width:40px;height:40px}.birdbtn .ic{width:20px;height:20px}.cartbtn>span{display:none}.cartbtn{width:44px;padding:0!important}.bird .bm{width:84px}}
+@media(max-width:430px){.lang{padding:3px}.lang .ic{display:none}.lang .lo{padding:0 8px;min-height:32px}.lang,.tools .btn{min-height:40px}.tools .btn{padding:0 10px;gap:5px;font-size:15px}.tools .ic{width:18px;height:18px}.tools{gap:5px}.nav .logo img{height:34px}.birdbtn{width:40px;height:40px}.birdbtn .ic{width:20px;height:20px}.cartbtn>span{display:none}.cartbtn{width:44px;padding:0!important}.facts .bm{width:84px}}
 </style>
 </head>
 <body>
@@ -372,7 +372,7 @@ footer b{display:block;margin-bottom:6px;color:var(--rope)}
 <div class="wrap copy"><span class="zh">此網站之公司LOGO、吉祥物以及文案，皆為創辦人 Tellus 本人親自設計，請勿盜用。</span><span class="en">The company logo, mascot and copy on this site were all designed by the founder, Tellus. Please do not use them without permission.</span></div>
 </footer>
 
-<dialog class="bird" id="bird" aria-labelledby="birdT">
+<dialog class="facts" id="bird" aria-labelledby="birdT">
 <div class="dh"><h3 id="birdT" style="margin:0"><span class="zh">台灣藍鵲小知識</span><span class="en">Meet the Taiwan blue magpie</span></h3><button class="x" id="closeBird" aria-label="關閉 Close">×</button></div>
 <div class="bb">
 <img src="img/m1-c.png" alt="鵲時 CheckTime" class="bm">
